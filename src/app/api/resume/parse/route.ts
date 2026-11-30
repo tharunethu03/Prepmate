@@ -62,7 +62,11 @@ Rules:
       }),
     });
 
-    if (!res.ok) return null;
+    if (!res.ok) {
+      const errBody = await res.text().catch(() => "(unreadable)");
+      console.error(`Groq API error ${res.status}:`, errBody);
+      return null;
+    }
 
     const data = await res.json();
     const raw: string = data.choices?.[0]?.message?.content ?? "";

@@ -70,13 +70,16 @@ function DeclineModal({
       >
         <Card className="border-border">
           <CardHeader className="pb-3">
-            <h3 className="font-bold text-primary text-base">Decline Request</h3>
+            <h3 className="font-bold text-primary text-base">
+              Decline Request
+            </h3>
             <p className="text-sm text-muted-foreground">
               Declining{" "}
               <span className="text-primary font-medium">
                 {user.name ?? user.email}
               </span>
-              . Add an optional reason — it will be included in the email sent to the user.
+              . Add an optional reason — it will be included in the email sent
+              to the user.
             </p>
           </CardHeader>
           <CardContent>
@@ -110,10 +113,17 @@ export default function CreatorRequestsPage() {
   useEffect(() => {
     fetch("/api/admin/creator-requests")
       .then((r) => r.json())
-      .then((d) => { setRequests(d); setLoading(false); });
+      .then((d) => {
+        setRequests(d);
+        setLoading(false);
+      });
   }, []);
 
-  const handle = async (userId: string, action: "approve" | "decline", reason?: string) => {
+  const handle = async (
+    userId: string,
+    action: "approve" | "decline",
+    reason?: string,
+  ) => {
     setProcessing(userId);
     setDeclining(null);
     try {
@@ -123,7 +133,11 @@ export default function CreatorRequestsPage() {
         body: JSON.stringify({ action, reason }),
       });
       if (!res.ok) throw new Error();
-      toast.success(action === "approve" ? "Creator approved! Email sent." : "Request declined. Email sent.");
+      toast.success(
+        action === "approve"
+          ? "Creator approved! Email sent."
+          : "Request declined. Email sent.",
+      );
       setRequests((prev) => prev.filter((r) => r.id !== userId));
     } catch {
       toast.error("Something went wrong");
@@ -150,10 +164,15 @@ export default function CreatorRequestsPage() {
         />
       )}
 
-      <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+      <motion.div
+        initial={{ opacity: 0, y: 10 }}
+        animate={{ opacity: 1, y: 0 }}
+      >
         <div className="flex items-center gap-3">
           <h1 className="text-2xl font-bold text-accent">Creator Requests</h1>
-          <Badge variant="outline" className="text-accent">{requests.length}</Badge>
+          <Badge variant="outline" className="text-accent">
+            {requests.length}
+          </Badge>
         </div>
         <p className="text-secondary text-sm mt-1">
           {requests.length} Pending request{requests.length !== 1 ? "s" : ""}
@@ -170,14 +189,17 @@ export default function CreatorRequestsPage() {
             <CardContent className="flex flex-col items-center gap-3 py-16">
               <CheckCircle size={36} className="text-accent" />
               <p className="font-semibold text-accent">All caught up!</p>
-              <p className="text-sm text-secondary">No pending creator requests.</p>
+              <p className="text-sm text-secondary">
+                No pending creator requests.
+              </p>
             </CardContent>
           </Card>
         </motion.div>
       ) : (
         <div className="flex flex-col gap-4">
           {requests.map((req, i) => {
-            const hasSocialLinks = req.portfolioLink || req.linkedinLink || req.githubLink;
+            const hasSocialLinks =
+              req.portfolioLink || req.linkedinLink || req.githubLink;
             const isProcessing = processing === req.id;
 
             return (
@@ -202,13 +224,17 @@ export default function CreatorRequestsPage() {
                           <p className="font-semibold text-primary leading-tight">
                             {req.name ?? "—"}
                           </p>
-                          <p className="text-sm text-muted-foreground">{req.email}</p>
+                          <p className="text-sm text-muted-foreground">
+                            {req.email}
+                          </p>
                         </div>
                       </div>
 
                       {/* Stats */}
                       <div className="text-right shrink-0">
-                        <p className="text-sm text-primary font-medium">Lv. {req.level}</p>
+                        <p className="text-sm text-primary font-medium">
+                          Lv. {req.level}
+                        </p>
                         <p className="text-xs text-muted-foreground">
                           {req.xp} XP · {req._count.attempts} attempts
                         </p>
@@ -216,7 +242,9 @@ export default function CreatorRequestsPage() {
                           <div className="flex items-center gap-1 mt-1 justify-end text-muted-foreground">
                             <Clock size={11} />
                             <span className="text-xs">
-                              {new Date(req.creatorRequestedAt).toLocaleDateString()}
+                              {new Date(
+                                req.creatorRequestedAt,
+                              ).toLocaleDateString()}
                             </span>
                           </div>
                         )}
@@ -227,12 +255,18 @@ export default function CreatorRequestsPage() {
                     {(req.field || req.roleTitle) && (
                       <div className="flex flex-wrap gap-2 mt-2">
                         {req.field && (
-                          <Badge variant="outline" className="text-xs">
+                          <Badge
+                            variant="outline"
+                            className="text-xs text-primary"
+                          >
                             {req.field}
                           </Badge>
                         )}
                         {req.roleTitle && (
-                          <Badge variant="outline" className="text-xs">
+                          <Badge
+                            variant="outline"
+                            className="text-xs text-primary"
+                          >
                             {req.roleTitle}
                           </Badge>
                         )}
@@ -247,14 +281,26 @@ export default function CreatorRequestsPage() {
                     <div className="flex flex-wrap gap-2">
                       {req.linkedinLink ? (
                         <Button variant="outline" size="sm" asChild>
-                          <a href={req.linkedinLink} target="_blank" rel="noopener noreferrer">
+                          <a
+                            href={req.linkedinLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
                             <Linkedin size={13} className="mr-1.5" />
                             LinkedIn
-                            <ExternalLink size={11} className="ml-1.5 opacity-50" />
+                            <ExternalLink
+                              size={11}
+                              className="ml-1.5 opacity-50"
+                            />
                           </a>
                         </Button>
                       ) : (
-                        <Button variant="outline" size="sm" disabled className="opacity-40">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled
+                          className="opacity-40"
+                        >
                           <Linkedin size={13} className="mr-1.5" />
                           No LinkedIn
                         </Button>
@@ -262,14 +308,26 @@ export default function CreatorRequestsPage() {
 
                       {req.githubLink ? (
                         <Button variant="outline" size="sm" asChild>
-                          <a href={req.githubLink} target="_blank" rel="noopener noreferrer">
+                          <a
+                            href={req.githubLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
                             <Github size={13} className="mr-1.5" />
                             GitHub
-                            <ExternalLink size={11} className="ml-1.5 opacity-50" />
+                            <ExternalLink
+                              size={11}
+                              className="ml-1.5 opacity-50"
+                            />
                           </a>
                         </Button>
                       ) : (
-                        <Button variant="outline" size="sm" disabled className="opacity-40">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled
+                          className="opacity-40"
+                        >
                           <Github size={13} className="mr-1.5" />
                           No GitHub
                         </Button>
@@ -277,14 +335,26 @@ export default function CreatorRequestsPage() {
 
                       {req.portfolioLink ? (
                         <Button variant="outline" size="sm" asChild>
-                          <a href={req.portfolioLink} target="_blank" rel="noopener noreferrer">
+                          <a
+                            href={req.portfolioLink}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
                             <Globe size={13} className="mr-1.5" />
                             Portfolio
-                            <ExternalLink size={11} className="ml-1.5 opacity-50" />
+                            <ExternalLink
+                              size={11}
+                              className="ml-1.5 opacity-50"
+                            />
                           </a>
                         </Button>
                       ) : (
-                        <Button variant="outline" size="sm" disabled className="opacity-40">
+                        <Button
+                          variant="outline"
+                          size="sm"
+                          disabled
+                          className="opacity-40"
+                        >
                           <Globe size={13} className="mr-1.5" />
                           No Portfolio
                         </Button>

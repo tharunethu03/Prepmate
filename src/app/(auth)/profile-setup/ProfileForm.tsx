@@ -66,6 +66,7 @@ const ProfileForm = () => {
           field,
           roleTitle,
           selectedAvatar,
+          accountType,
           portfolioLink,
           linkedinLink,
           githubLink,

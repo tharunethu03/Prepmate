@@ -2,7 +2,9 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  serverExternalPackages: ["@prisma/client", "bcryptjs"],
+  // unpdf uses pdfjs-dist + WASM internally — bundling it breaks it and adds
+  // ~700ms of Turbopack overhead per request; treat it as a native Node module
+  serverExternalPackages: ["@prisma/client", "bcryptjs", "unpdf"],
   outputFileTracingIncludes: {
     "/api/**/*": ["./src/generated/prisma/**/*"],
   },
